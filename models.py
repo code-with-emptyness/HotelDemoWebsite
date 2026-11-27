@@ -231,7 +231,7 @@ HERO_DATA: Dict[str, str] = {
     "headline_prefix": "Where Fatehpur stays",
     "headline_italic": "in quiet",
     "headline_suffix": "luxury.",
-    "image": "images/hero.jpg",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80",
     "image_alt": f"{HOTEL.name} courtyard and facade in {HOTEL.full_location}",
 }
 
@@ -326,7 +326,7 @@ ROOMS: List[Room] = [
             "24-Hr In-Room Dining",
             "Tea & Coffee Maker",
         ],
-        image="images/room-deluxe.jpg",
+        image="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80",
         badge="Most Popular",
     ),
     Room(
@@ -351,7 +351,7 @@ ROOMS: List[Room] = [
             "Rain Shower & Bathrobes",
             "Late Check-Out Request",
         ],
-        image="images/room-executive.jpg",
+        image="https://images.unsplash.com/photo-1590490360182-c33d82de0e5c?auto=format&fit=crop&w=800&q=80",
     ),
     Room(
         slug="maharaja-suite",
@@ -375,7 +375,7 @@ ROOMS: List[Room] = [
             "Complimentary Breakfast for Two",
             "Priority Restaurant Seating",
         ],
-        image="images/room-suite.jpg",
+        image="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80",
         badge="Best in City",
     ),
     Room(
@@ -400,7 +400,7 @@ ROOMS: List[Room] = [
             "Breakfast Included",
             "Chauffeur & Parking Assistance",
         ],
-        image="images/room-family.jpg",
+        image="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80",
     ),
 ]
 
@@ -424,7 +424,7 @@ EXPERIENCES: List[Experience] = [
         eyebrow="DINE",
         title="The Courtyard & Terrace",
         subtitle="Evening tandoor aromas, fresh regional flavours, and open-air seating under warm lanterns.",
-        image="images/exp-dining.jpg",
+        image="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80",
         whatsapp_topic="Courtyard & Terrace Dining Inquiry",
         featured=True,
     ),
@@ -433,7 +433,7 @@ EXPERIENCES: List[Experience] = [
         eyebrow="CELEBRATE",
         title="Banquets & Grand Celebrations",
         subtitle="Bespoke wedding receptions, engagements, and milestone gatherings in Fatehpur.",
-        image="images/exp-banquet.jpg",
+        image="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80",
         whatsapp_topic="Banquet & Wedding Event Inquiry",
     ),
     Experience(
@@ -441,7 +441,7 @@ EXPERIENCES: List[Experience] = [
         eyebrow="CONCIERGE",
         title="Direct WhatsApp Hospitality",
         subtitle="Instant room reservations, station pickups, and personal assistance around the clock.",
-        image="images/exp-concierge.jpg",
+        image="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?auto=format&fit=crop&w=800&q=80",
         whatsapp_topic="Concierge & Travel Assistance",
     ),
 ]
@@ -457,7 +457,7 @@ RESTAURANT_SECTION: Dict[str, object] = {
         "contemporary multi-cuisine dining. Slow-simmered gravies, hand-pulled breads, and "
         "attentive table service in an intimate emerald-and-brass dining room."
     ),
-    "image": "images/restaurant.jpg",
+    "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
     "image_alt": f"Candlelit dining room at {HOTEL.name}",
     "reserve_cta": "Reserve a table",
     "menu_cta": "Sample menu",

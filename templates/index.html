@@ -1,0 +1,1046 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- 1. TOP BAR -->
+<header class="sticky top-0 z-40 bg-salt/95 backdrop-blur-md border-b border-tide/10">
+  <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-20 flex items-center justify-between gap-4">
+    <a href="#" class="flex items-baseline gap-2.5 group">
+      <span class="font-display font-light text-2xl md:text-[28px] tracking-tight text-tide">
+        {{ hotel.brand_mark }}
+      </span>
+      <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-[0.16em] text-driftwood">
+        {{ hotel.city }}
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 text-[15px] text-tide/85" aria-label="{{ hotel.name }}">
+      {% for item in nav_items %}
+        <a
+          href="{{ item.href }}"
+          class="hover:text-tide transition-colors duration-200 font-normal"
+        >
+          {{ item.label }}
+        </a>
+      {% endfor %}
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a
+        href="#booking-bar"
+        class="hidden md:inline-flex items-center gap-2 bg-tide text-salt hover:bg-tide2 transition-colors rounded-full px-5 py-2.5 text-sm font-medium"
+      >
+        <span>{{ meta.header_cta }}</span>
+      </a>
+      <a
+        href="#booking-bar"
+        class="md:hidden inline-flex items-center bg-tide text-salt rounded-full px-4 py-2 text-xs font-medium"
+      >
+        {{ meta.mobile_cta }}
+      </a>
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="{{ meta.menu_open_label }}"
+        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-tide/20 text-tide hover:bg-sand/60 transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="hidden md:hidden bg-salt border-t border-tide/10 px-4 py-5 space-y-4">
+    <div class="flex flex-col space-y-3">
+      {% for item in nav_items %}
+        <a href="{{ item.href }}" class="mobile-nav-link text-base font-medium text-tide py-1">
+          {{ item.label }}
+        </a>
+      {% endfor %}
+    </div>
+    <div class="pt-3 border-t border-tide/10 space-y-2 text-sm text-driftwood">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em]">{{ hotel.full_location }}</p>
+      <div class="flex flex-wrap gap-2">
+        {% for phone in hotel.phones %}
+          <a
+            href="{{ phone.tel_href }}"
+            class="inline-flex items-center rounded-full bg-sand/70 text-tide px-3 py-1.5 text-xs font-medium"
+          >
+            {{ phone.display }}
+          </a>
+        {% endfor %}
+      </div>
+      <a
+        href="{{ hotel.instagram.url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block text-xs text-tide underline underline-offset-4"
+      >
+        {{ hotel.instagram.display_handle }}
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <!-- 1B. HERO & FLOATING WHATSAPP BOOKING BAR -->
+  <section class="bg-salt pt-4 pb-14 md:pb-20">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="relative">
+        <div class="relative rounded-[24px] md:rounded-[28px] overflow-hidden min-h-[480px] sm:min-h-[560px] lg:min-h-[650px] flex flex-col items-center justify-start pt-14 sm:pt-20 md:pt-24 px-5 sm:px-10 text-center">
+          <img
+            src="{{ url_for('static', filename=hero.image) }}"
+            alt="{{ hero.image_alt }}"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div class="hero-scrim absolute inset-0"></div>
+
+          <div class="relative z-10 max-w-4xl mx-auto">
+            <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-tide/80 mb-4 sm:mb-5">
+              {{ hero.eyebrow }}
+            </p>
+            <h1 class="font-display font-light text-tide text-4xl sm:text-6xl md:text-7xl lg:text-[88px] leading-[0.98] tracking-[-0.03em]">
+              {{ hero.headline_prefix }}<br class="hidden sm:inline" />
+              <em class="italic font-light">{{ hero.headline_italic }}</em>
+              {{ hero.headline_suffix }}
+            </h1>
+          </div>
+        </div>
+
+        <!-- Floating Booking Bar overlapping Hero Bottom Edge -->
+        <div
+          id="booking-bar"
+          class="relative z-20 -mt-10 sm:-mt-12 mx-2 sm:mx-6 lg:mx-14 bg-salt/95 backdrop-blur-md border border-tide/10 rounded-[22px] lg:rounded-full shadow-[0_20px_50px_rgba(23,58,54,0.12)] p-4 sm:p-5 lg:px-6 lg:py-3.5"
+        >
+          <form
+            id="hero-booking-form"
+            data-booking-type="{{ whatsapp_config.default_booking_type }}"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 lg:gap-4 items-end lg:items-center"
+          >
+            <div class="lg:col-span-2 lg:border-r lg:border-tide/10 lg:pr-3">
+              <label for="hero-checkin" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+                {{ booking_bar.checkin_label }}
+              </label>
+              <input
+                id="hero-checkin"
+                name="checkin"
+                type="date"
+                required
+                class="w-full bg-transparent text-sm font-medium text-tide focus:outline-none"
+              />
+            </div>
+
+            <div class="lg:col-span-2 lg:border-r lg:border-tide/10 lg:pr-3">
+              <label for="hero-checkout" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+                {{ booking_bar.checkout_label }}
+              </label>
+              <input
+                id="hero-checkout"
+                name="checkout"
+                type="date"
+                required
+                class="w-full bg-transparent text-sm font-medium text-tide focus:outline-none"
+              />
+            </div>
+
+            <div class="lg:col-span-2 lg:border-r lg:border-tide/10 lg:pr-3">
+              <label for="hero-guests" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+                {{ booking_bar.guests_label }}
+              </label>
+              <select
+                id="hero-guests"
+                name="guests"
+                class="w-full bg-transparent text-sm font-medium text-tide focus:outline-none"
+              >
+                {% for opt in booking_bar.guest_options %}
+                  <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="lg:col-span-3 lg:border-r lg:border-tide/10 lg:pr-3">
+              <label for="hero-room" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+                {{ booking_bar.room_label }}
+              </label>
+              <input type="hidden" name="fallback_room" value="{{ booking_bar.all_rooms_option }}" />
+              <select
+                id="hero-room"
+                name="room_slug"
+                class="w-full bg-transparent text-sm font-medium text-tide focus:outline-none"
+              >
+                <option value="">{{ booking_bar.all_rooms_option }}</option>
+                {% for room in rooms %}
+                  <option value="{{ room.slug }}">{{ room.name }} ({{ hotel.currency_symbol }}{{ room.price_inr }})</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-3 flex items-center justify-end">
+              <button
+                type="submit"
+                class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-tide hover:bg-tide2 text-salt transition-colors rounded-full px-6 py-3.5 text-sm font-medium cursor-pointer"
+              >
+                <span>{{ booking_bar.submit_label }}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EDITORIAL INTRO -->
+  <section id="intro" class="bg-salt py-12 md:py-20">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-driftwood mb-4">
+            {{ intro.eyebrow }}
+          </p>
+          <h2 class="font-display font-light text-3xl sm:text-5xl lg:text-[54px] leading-[1.06] tracking-[-0.02em] text-tide">
+            {{ intro.headline_prefix }}
+            <em class="italic font-light">{{ intro.headline_italic }}</em>
+            {{ intro.headline_suffix }}
+          </h2>
+        </div>
+
+        <div class="lg:col-span-6 space-y-8">
+          <p class="text-[16px] leading-[1.65] text-tide/85">
+            {{ intro.body }}
+          </p>
+
+          <dl class="divide-y divide-tide/15 border-t border-b border-tide/15">
+            {% for row in intro.highlights %}
+              <div class="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-sm">
+                <dt class="text-driftwood font-medium">{{ row.label }}</dt>
+                <dd class="text-tide font-medium">
+                  {% if row.href %}
+                    <a
+                      href="{{ row.href }}"
+                      {% if row.external %}target="_blank" rel="noopener noreferrer"{% endif %}
+                      class="hover:underline underline-offset-4"
+                    >
+                      {{ row.value }}
+                    </a>
+                  {% else %}
+                    {{ row.value }}
+                  {% endif %}
+                </dd>
+              </div>
+            {% endfor %}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ROOMS & SUITES (#E7DECF Sand) -->
+  <section id="rooms" class="bg-sand py-16 md:py-24">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14">
+        <div class="max-w-xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-driftwood mb-3">
+            {{ rooms_section.eyebrow }}
+          </p>
+          <h2 class="font-display font-light text-4xl sm:text-5xl lg:text-[56px] leading-[1.04] tracking-[-0.02em] text-tide">
+            {{ rooms_section.title }}
+          </h2>
+          <p class="mt-3 text-[15px] text-tide/80 leading-relaxed">
+            {{ rooms_section.subtitle }}
+          </p>
+        </div>
+        <div>
+          <button
+            type="button"
+            data-wa-enquiry
+            data-booking-type="{{ whatsapp_config.default_booking_type }}"
+            data-topic="{{ rooms_section.cta_all_topic }}"
+            class="inline-flex items-center gap-2 rounded-full border border-tide/25 bg-salt/70 hover:bg-tide hover:text-salt text-tide transition-colors px-5 py-2.5 text-sm font-medium cursor-pointer"
+          >
+            <span>{{ rooms_section.cta_all }}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {% for room in rooms %}
+          <article class="group bg-salt rounded-[22px] overflow-hidden border border-tide/10 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <div>
+              <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+                <img
+                  src="{{ url_for('static', filename=room.image) }}"
+                  alt="{{ room.name }} — {{ hotel.name }}"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                {% if room.badge %}
+                  <span class="absolute top-3.5 left-3.5 bg-salt/95 text-tide text-[11px] font-semibold uppercase tracking-[0.12em] px-3 py-1 rounded-full">
+                    {{ room.badge }}
+                  </span>
+                {% endif %}
+              </div>
+              <div class="p-5 sm:p-6">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-driftwood mb-1.5">
+                  {{ room.category }}
+                </p>
+                <h3 class="font-display font-light text-2xl text-tide leading-snug">
+                  {{ room.name }}
+                </h3>
+                <p class="mt-1.5 text-xs text-driftwood">
+                  {{ room.specs }}
+                </p>
+                <p class="mt-3 text-sm text-tide/80 leading-relaxed">
+                  {{ room.short_description }}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-tide/10 flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-[11px] text-driftwood">{{ rooms_section.rate_prefix }}</span>
+                <span class="font-display text-lg text-tide">
+                  {{ hotel.currency_symbol }}{{ room.price_inr }}
+                  <span class="text-xs font-sans text-driftwood">{{ rooms_section.per_symbol }} {{ room.price_unit }}</span>
+                </span>
+              </div>
+              <button
+                type="button"
+                data-open-room
+                data-slug="{{ room.slug }}"
+                data-name="{{ room.name }}"
+                data-category="{{ room.category }}"
+                data-specs="{{ room.specs }}"
+                data-price="{{ hotel.currency_symbol }}{{ room.price_inr }} {{ rooms_section.per_symbol }} {{ room.price_unit }}"
+                data-description="{{ room.description }}"
+                data-image="{{ url_for('static', filename=room.image) }}"
+                data-amenities="{{ room.amenities | join('|') }}"
+                class="inline-flex items-center gap-1.5 rounded-full bg-tide hover:bg-tide2 text-salt transition-colors px-4 py-2 text-xs font-medium cursor-pointer"
+              >
+                <span>{{ rooms_section.details_cta }}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EXPERIENCES BENTO GRID (#F4F1EA Salt) -->
+  <section id="experiences" class="bg-salt py-16 md:py-24">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-10 md:mb-14">
+        <div class="lg:col-span-7">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-driftwood mb-3">
+            {{ experiences_section.eyebrow }}
+          </p>
+          <h2 class="font-display font-light text-4xl sm:text-5xl lg:text-[56px] leading-[1.04] tracking-[-0.02em] text-tide">
+            {{ experiences_section.headline_prefix }}
+            <em class="italic font-light">{{ experiences_section.headline_italic }}</em>
+            {{ experiences_section.headline_suffix }}
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-[15px] leading-[1.65] text-tide/80">
+            {{ experiences_section.intro }}
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {% for exp in experiences %}
+          {% if exp.featured %}
+            <div class="lg:col-span-7">
+              <div class="relative rounded-[24px] overflow-hidden min-h-[380px] sm:min-h-[520px] h-full group flex flex-col justify-between p-6 sm:p-8">
+                <img
+                  src="{{ url_for('static', filename=exp.image) }}"
+                  alt="{{ exp.title }}"
+                  class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div class="bento-scrim absolute inset-0"></div>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="inline-block rounded-full bg-salt/90 text-tide text-[11px] font-semibold uppercase tracking-[0.16em] px-3.5 py-1.5">
+                    {{ exp.eyebrow }}
+                  </span>
+                </div>
+                <div class="relative z-10 max-w-lg text-salt">
+                  <h3 class="font-display font-light text-3xl sm:text-4xl leading-tight">
+                    {{ exp.title }}
+                  </h3>
+                  <p class="mt-2.5 text-sm sm:text-[15px] text-salt/85 leading-relaxed">
+                    {{ exp.subtitle }}
+                  </p>
+                  <button
+                    type="button"
+                    data-wa-enquiry
+                    data-booking-type="{{ exp.whatsapp_topic }}"
+                    data-topic="{{ exp.title }}"
+                    class="mt-5 inline-flex items-center gap-2 rounded-full bg-butter text-tide hover:bg-salt transition-colors px-4 py-2 text-xs font-semibold cursor-pointer"
+                  >
+                    <span>{{ experiences_section.cta_label }}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 grid grid-cols-1 gap-6">
+          {% else %}
+              <div class="relative rounded-[24px] overflow-hidden min-h-[250px] group flex flex-col justify-between p-6">
+                <img
+                  src="{{ url_for('static', filename=exp.image) }}"
+                  alt="{{ exp.title }}"
+                  class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div class="bento-scrim absolute inset-0"></div>
+                <div class="relative z-10">
+                  <span class="inline-block rounded-full bg-salt/90 text-tide text-[11px] font-semibold uppercase tracking-[0.16em] px-3.5 py-1.5">
+                    {{ exp.eyebrow }}
+                  </span>
+                </div>
+                <div class="relative z-10 text-salt">
+                  <h3 class="font-display font-light text-2xl sm:text-[28px] leading-tight">
+                    {{ exp.title }}
+                  </h3>
+                  <p class="mt-1.5 text-sm text-salt/85 leading-relaxed">
+                    {{ exp.subtitle }}
+                  </p>
+                  <button
+                    type="button"
+                    data-wa-enquiry
+                    data-booking-type="{{ exp.whatsapp_topic }}"
+                    data-topic="{{ exp.title }}"
+                    class="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold text-butter hover:underline underline-offset-4 cursor-pointer"
+                  >
+                    <span>{{ experiences_section.cta_label }}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+          {% endif %}
+        {% endfor %}
+            </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. RESTAURANT (#173A36 Tide Dark Green) -->
+  <section id="restaurant" class="bg-tide text-salt py-16 md:py-24">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-6">
+          <div class="rounded-[24px] overflow-hidden aspect-[4/3] lg:aspect-[5/4]">
+            <img
+              src="{{ url_for('static', filename=restaurant.image) }}"
+              alt="{{ restaurant.image_alt }}"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-butter">
+            {{ restaurant.eyebrow }}
+          </p>
+          <h2 class="font-display font-light text-4xl sm:text-5xl lg:text-[54px] leading-[1.04] tracking-[-0.02em] text-salt">
+            {{ restaurant.headline_prefix }}
+            <em class="italic font-light text-butter">{{ restaurant.headline_italic }}</em>
+            {{ restaurant.headline_suffix }}
+          </h2>
+          <p class="text-[15px] sm:text-base leading-[1.65] text-salt/80">
+            {{ restaurant.description }}
+          </p>
+
+          <dl class="divide-y divide-salt/15 border-t border-b border-salt/15">
+            {% for row in restaurant.hours %}
+              <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm">
+                <dt class="font-medium text-salt">{{ row.meal }}</dt>
+                <dd class="text-butter font-medium">{{ row.time_range }}</dd>
+                <dd class="text-mist text-xs sm:text-sm">{{ row.note }}</dd>
+              </div>
+            {% endfor %}
+          </dl>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3.5">
+            <button
+              type="button"
+              data-open-table
+              class="inline-flex items-center gap-2 rounded-full bg-butter hover:bg-salt text-tide transition-colors px-6 py-3 text-sm font-semibold cursor-pointer"
+            >
+              <span>{{ restaurant.reserve_cta }}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button
+              type="button"
+              data-open-menu
+              class="inline-flex items-center gap-2 rounded-full border border-salt/30 hover:bg-salt/10 text-salt transition-colors px-6 py-3 text-sm font-medium cursor-pointer"
+            >
+              <span>{{ restaurant.menu_cta }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SEASONAL STAYS & OFFERS (#F4F1EA Salt) -->
+  <section id="offers" class="bg-salt py-16 md:py-24">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="max-w-2xl mb-10 md:mb-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-driftwood mb-3">
+          {{ offers_section.eyebrow }}
+        </p>
+        <h2 class="font-display font-light text-4xl sm:text-5xl leading-[1.05] tracking-[-0.02em] text-tide">
+          {{ offers_section.title }}
+        </h2>
+        <p class="mt-3 text-[15px] text-tide/80">
+          {{ offers_section.subtitle }}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {% for offer in offers %}
+          <article class="bg-sand/55 rounded-[22px] border border-tide/10 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-driftwood mb-3">
+                {{ offer.eyebrow }}
+              </p>
+              <h3 class="font-display font-light text-2xl sm:text-[28px] text-tide leading-snug">
+                {{ offer.title }}
+              </h3>
+              <p class="mt-3 text-sm text-tide/80 leading-relaxed">
+                {{ offer.description }}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-tide/10 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs font-semibold text-tide">{{ offer.highlight }}</span>
+              <button
+                type="button"
+                data-wa-enquiry
+                data-booking-type="{{ whatsapp_config.offer_booking_type }}"
+                data-topic="{{ offer.whatsapp_topic }}"
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-tide hover:text-tide2 underline underline-offset-4 cursor-pointer"
+              >
+                <span>{{ offer.cta_label }}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. GUEST REVIEW (#E7DECF Sand) -->
+  <section class="bg-sand py-16 md:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-driftwood mb-6">
+        {{ reviews_section.eyebrow }}
+      </p>
+
+      {% for review in reviews %}
+        <div
+          data-review-index="{{ loop.index0 }}"
+          class="{% if not loop.first %}hidden{% endif %}"
+        >
+          <div class="flex items-center justify-center gap-1.5 mb-6" aria-hidden="true">
+            {% for _ in range(review.rating) %}
+              <span class="w-2 h-2 rounded-full bg-tide"></span>
+            {% endfor %}
+          </div>
+          <blockquote class="font-display font-light text-2xl sm:text-4xl leading-[1.28] text-tide">
+            &ldquo;{{ review.quote }}&rdquo;
+          </blockquote>
+          <p class="mt-6 text-sm font-medium text-tide">{{ review.author }}</p>
+          <p class="text-xs text-driftwood mt-0.5">{{ review.origin }}</p>
+        </div>
+      {% endfor %}
+
+      {% if reviews | length > 1 %}
+        <div class="mt-8 flex items-center justify-center gap-4">
+          <button
+            id="review-prev"
+            type="button"
+            aria-label="{{ reviews_section.prev_label }}"
+            class="w-9 h-9 rounded-full border border-tide/20 hover:bg-tide hover:text-salt text-tide flex items-center justify-center transition-colors cursor-pointer"
+          >
+            &larr;
+          </button>
+          <div class="flex items-center gap-2">
+            {% for review in reviews %}
+              <button
+                type="button"
+                data-review-dot="{{ loop.index0 }}"
+                aria-label="{{ loop.index }}"
+                class="w-2.5 h-2.5 rounded-full transition-colors cursor-pointer {% if loop.first %}bg-tide{% else %}bg-tide/25{% endif %}"
+              ></button>
+            {% endfor %}
+          </div>
+          <button
+            id="review-next"
+            type="button"
+            aria-label="{{ reviews_section.next_label }}"
+            class="w-9 h-9 rounded-full border border-tide/20 hover:bg-tide hover:text-salt text-tide flex items-center justify-center transition-colors cursor-pointer"
+          >
+            &rarr;
+          </button>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+</main>
+
+<!-- 8. FOOTER (#173A36 Tide Dark Green) -->
+<footer id="footer" class="bg-tide text-salt pt-16 md:pt-24 pb-8 overflow-hidden">
+  <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-salt/15">
+      <div class="lg:col-span-5 space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-butter">
+          {{ footer.concierge_eyebrow }}
+        </p>
+        <h2 class="font-display font-light text-3xl sm:text-4xl leading-tight text-salt">
+          {{ footer.concierge_title }}
+        </h2>
+        <p class="text-sm text-salt/75 max-w-md">
+          {{ footer.concierge_subtitle }}
+        </p>
+
+        <form
+          id="footer-concierge-form"
+          data-booking-type="{{ whatsapp_config.concierge_booking_type }}"
+          class="pt-2 flex flex-col sm:flex-row gap-3 max-w-md"
+        >
+          <input
+            type="text"
+            name="message"
+            required
+            placeholder="{{ footer.input_placeholder }}"
+            class="flex-1 rounded-full bg-tide2/70 border border-salt/20 px-5 py-3 text-sm text-salt placeholder:text-mist focus:outline-none focus:border-butter"
+          />
+          <button
+            type="submit"
+            class="rounded-full bg-butter hover:bg-salt text-tide font-semibold text-sm px-6 py-3 transition-colors cursor-pointer shrink-0"
+          >
+            {{ footer.submit_label }}
+          </button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8">
+        {% for col in footer_columns %}
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-mist mb-4">
+              {{ col.heading }}
+            </h3>
+            <ul class="space-y-2.5 text-sm text-salt/85">
+              {% for link in col.links %}
+                <li>
+                  <a
+                    href="{{ link.href }}"
+                    {% if link.href.startswith('http') %}target="_blank" rel="noopener noreferrer"{% endif %}
+                    class="hover:text-butter transition-colors"
+                  >
+                    {{ link.label }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-mist">
+      <p>{{ hotel.name }} · {{ hotel.address_line }}</p>
+      <p>{{ hotel.copyright_note }}</p>
+    </div>
+
+    <div class="pt-4 text-center select-none">
+      <span class="font-display font-light wordmark-footer text-salt/15 block">
+        {{ footer.wordmark }}
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL 1: ROOM DETAILS & DIRECT WHATSAPP BOOKING -->
+<div
+  id="room-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="room-modal-name"
+  class="js-modal hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4"
+>
+  <div class="bg-salt rounded-[24px] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-tide/15">
+    <div class="grid grid-cols-1 md:grid-cols-12">
+      <div class="md:col-span-5 relative min-h-[220px]">
+        <img id="room-modal-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="md:col-span-7 p-6 sm:p-8 space-y-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p id="room-modal-category" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-driftwood"></p>
+            <h3 id="room-modal-name" class="font-display font-light text-3xl text-tide mt-1"></h3>
+            <p id="room-modal-specs" class="text-xs text-driftwood mt-1"></p>
+          </div>
+          <button
+            type="button"
+            data-close-modal="room-modal"
+            aria-label="{{ modals.close_label }}"
+            class="w-9 h-9 rounded-full border border-tide/20 text-tide hover:bg-sand flex items-center justify-center cursor-pointer"
+          >
+            &times;
+          </button>
+        </div>
+
+        <p id="room-modal-price" class="font-display text-xl text-tide"></p>
+        <p id="room-modal-desc" class="text-sm text-tide/80 leading-relaxed"></p>
+
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-driftwood mb-2">
+            {{ modals.room_modal_amenities }}
+          </p>
+          <ul id="room-modal-amenities" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></ul>
+        </div>
+
+        <form
+          id="room-modal-form"
+          data-booking-type="{{ whatsapp_config.default_booking_type }}"
+          class="pt-4 border-t border-tide/15 space-y-3"
+        >
+          <input id="room-modal-slug" type="hidden" name="room_slug" value="" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="modal-guest-name" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+                {{ modals.room_modal_name_label }}
+              </label>
+              <input
+                id="modal-guest-name"
+                name="guest_name"
+                type="text"
+                placeholder="{{ modals.room_modal_name_placeholder }}"
+                class="w-full rounded-xl border border-tide/20 bg-white/70 px-3 py-2 text-sm text-tide focus:outline-none focus:border-tide"
+              />
+            </div>
+            <div>
+              <label for="modal-room-guests" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+                {{ modals.room_modal_guests_label }}
+              </label>
+              <select
+                id="modal-room-guests"
+                name="guests"
+                class="w-full rounded-xl border border-tide/20 bg-white/70 px-3 py-2 text-sm text-tide focus:outline-none focus:border-tide"
+              >
+                {% for opt in booking_bar.guest_options %}
+                  <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="modal-room-checkin" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+                {{ modals.room_modal_checkin_label }}
+              </label>
+              <input
+                id="modal-room-checkin"
+                name="checkin"
+                type="date"
+                required
+                class="w-full rounded-xl border border-tide/20 bg-white/70 px-3 py-2 text-sm text-tide focus:outline-none focus:border-tide"
+              />
+            </div>
+            <div>
+              <label for="modal-room-checkout" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+                {{ modals.room_modal_checkout_label }}
+              </label>
+              <input
+                id="modal-room-checkout"
+                name="checkout"
+                type="date"
+                required
+                class="w-full rounded-xl border border-tide/20 bg-white/70 px-3 py-2 text-sm text-tide focus:outline-none focus:border-tide"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="modal-room-desk" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+              {{ modals.room_modal_desk_label }}
+            </label>
+            <select
+              id="modal-room-desk"
+              name="desk_phone"
+              class="w-full rounded-xl border border-tide/20 bg-white/70 px-3 py-2 text-sm text-tide focus:outline-none focus:border-tide"
+            >
+              {% for phone in hotel.phones %}
+                <option value="{{ phone.whatsapp_number }}">{{ phone.label }} ({{ phone.display }})</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div>
+            <label for="modal-room-notes" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+              {{ modals.room_modal_notes_label }}
+            </label>
+            <input
+              id="modal-room-notes"
+              name="notes"
+              type="text"
+              placeholder="{{ modals.room_modal_notes_placeholder }}"
+              class="w-full rounded-xl border border-tide/20 bg-white/70 px-3 py-2 text-sm text-tide focus:outline-none focus:border-tide"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full rounded-full bg-tide hover:bg-tide2 text-salt font-medium text-sm py-3 transition-colors cursor-pointer"
+          >
+            {{ modals.room_modal_cta }} &rarr;
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: SAMPLE RESTAURANT MENU -->
+<div
+  id="menu-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="menu-modal-title"
+  class="js-modal hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4"
+>
+  <div class="bg-salt rounded-[24px] max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-tide/15 p-6 sm:p-8 space-y-6">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-driftwood">
+          {{ modals.menu_modal_eyebrow }}
+        </p>
+        <h3 id="menu-modal-title" class="font-display font-light text-3xl text-tide mt-1">
+          {{ modals.menu_modal_title }}
+        </h3>
+      </div>
+      <button
+        type="button"
+        data-close-modal="menu-modal"
+        aria-label="{{ modals.close_label }}"
+        class="w-9 h-9 rounded-full border border-tide/20 text-tide hover:bg-sand flex items-center justify-center cursor-pointer"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="divide-y divide-tide/15 border-t border-b border-tide/15">
+      {% for dish in restaurant.sample_menu %}
+        <div class="py-4 flex items-start justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood">
+              {{ dish.course }} · {{ dish.dietary }}
+            </p>
+            <h4 class="font-display text-xl text-tide mt-0.5">{{ dish.name }}</h4>
+            <p class="text-sm text-tide/75 mt-1">{{ dish.description }}</p>
+          </div>
+          <span class="font-display text-lg text-tide shrink-0">
+            {{ hotel.currency_symbol }}{{ dish.price_inr }}
+          </span>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="flex justify-end">
+      <button
+        type="button"
+        data-open-table
+        class="rounded-full bg-tide hover:bg-tide2 text-salt text-sm font-medium px-6 py-3 transition-colors cursor-pointer"
+      >
+        {{ modals.menu_modal_cta }} &rarr;
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: TABLE RESERVATION -->
+<div
+  id="table-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="table-modal-title"
+  class="js-modal hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4"
+>
+  <div class="bg-salt rounded-[24px] max-w-lg w-full shadow-2xl border border-tide/15 p-6 sm:p-8 space-y-5">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-driftwood">
+          {{ modals.table_modal_eyebrow }}
+        </p>
+        <h3 id="table-modal-title" class="font-display font-light text-3xl text-tide mt-1">
+          {{ modals.table_modal_title }}
+        </h3>
+      </div>
+      <button
+        type="button"
+        data-close-modal="table-modal"
+        aria-label="{{ modals.close_label }}"
+        class="w-9 h-9 rounded-full border border-tide/20 text-tide hover:bg-sand flex items-center justify-center cursor-pointer"
+      >
+        &times;
+      </button>
+    </div>
+
+    <form
+      id="table-modal-form"
+      data-booking-type="{{ whatsapp_config.table_booking_type }}"
+      class="space-y-4"
+    >
+      <div>
+        <label for="table-guest-name" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+          {{ modals.table_modal_name_label }}
+        </label>
+        <input
+          id="table-guest-name"
+          name="guest_name"
+          type="text"
+          required
+          placeholder="{{ modals.table_modal_name_placeholder }}"
+          class="w-full rounded-xl border border-tide/20 bg-white/70 px-3 py-2.5 text-sm text-tide focus:outline-none focus:border-tide"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="table-date" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+            {{ modals.table_modal_date_label }}
+          </label>
+          <input
+            id="table-date"
+            name="date"
+            type="date"
+            required
+            class="w-full rounded-xl border border-tide/20 bg-white/70 px-3 py-2.5 text-sm text-tide focus:outline-none focus:border-tide"
+          />
+        </div>
+        <div>
+          <label for="table-time" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+            {{ modals.table_modal_time_label }}
+          </label>
+          <select
+            id="table-time"
+            name="time"
+            class="w-full rounded-xl border border-tide/20 bg-white/70 px-3 py-2.5 text-sm text-tide focus:outline-none focus:border-tide"
+          >
+            {% for slot in modals.table_modal_time_options %}
+              <option value="{{ slot }}">{{ slot }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="table-party" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+            {{ modals.table_modal_guests_label }}
+          </label>
+          <select
+            id="table-party"
+            name="party_size"
+            class="w-full rounded-xl border border-tide/20 bg-white/70 px-3 py-2.5 text-sm text-tide focus:outline-none focus:border-tide"
+          >
+            {% for party in modals.table_modal_party_options %}
+              <option value="{{ party }}">{{ party }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="table-desk" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-driftwood mb-1">
+            {{ modals.room_modal_desk_label }}
+          </label>
+          <select
+            id="table-desk"
+            name="desk_phone"
+            class="w-full rounded-xl border border-tide/20 bg-white/70 px-3 py-2.5 text-sm text-tide focus:outline-none focus:border-tide"
+          >
+            {% for phone in hotel.phones %}
+              <option value="{{ phone.whatsapp_number }}">{{ phone.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full rounded-full bg-tide hover:bg-tide2 text-salt font-medium text-sm py-3 transition-colors cursor-pointer"
+      >
+        {{ modals.table_modal_cta }} &rarr;
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL 4: WHATSAPP MESSAGE PREVIEW & LAUNCH -->
+<div
+  id="whatsapp-preview-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="wa-preview-title"
+  class="js-modal hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4"
+>
+  <div class="bg-salt rounded-[24px] max-w-lg w-full shadow-2xl border border-tide/15 p-6 sm:p-8 space-y-5">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-driftwood">
+          {{ modals.preview_modal_eyebrow }}
+        </p>
+        <h3 id="wa-preview-title" class="font-display font-light text-3xl text-tide mt-1">
+          {{ modals.preview_modal_title }}
+        </h3>
+        <p class="text-xs text-driftwood mt-1">
+          {{ modals.preview_modal_subtitle }}
+          (<span id="wa-preview-number" class="font-medium text-tide"></span>)
+        </p>
+      </div>
+      <button
+        type="button"
+        data-close-modal="whatsapp-preview-modal"
+        aria-label="{{ modals.close_label }}"
+        class="w-9 h-9 rounded-full border border-tide/20 text-tide hover:bg-sand flex items-center justify-center cursor-pointer"
+      >
+        &times;
+      </button>
+    </div>
+
+    <pre
+      id="wa-preview-message"
+      class="whitespace-pre-wrap font-sans text-sm bg-sand/65 border border-tide/10 rounded-2xl p-4 text-tide leading-relaxed"
+    ></pre>
+
+    <div class="flex flex-col sm:flex-row gap-3">
+      <a
+        id="wa-preview-open-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-tide hover:bg-tide2 text-salt font-medium text-sm py-3 px-5 transition-colors"
+      >
+        <span>{{ modals.preview_modal_open_cta }}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+      <button
+        id="wa-copy-btn"
+        type="button"
+        data-default-label="{{ modals.preview_modal_copy_cta }}"
+        data-copied-label="{{ modals.preview_modal_copied }}"
+        class="rounded-full border border-tide/25 hover:bg-sand text-tide font-medium text-sm py-3 px-5 transition-colors cursor-pointer"
+      >
+        {{ modals.preview_modal_copy_cta }}
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}

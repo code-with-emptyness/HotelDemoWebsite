@@ -1,0 +1,49 @@
+/* Custom editorial refinements matching the Figma Style Guide */
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F4F1EA;
+  color: #173A36;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  background-color: #F4F1EA;
+  color: #173A36;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: "opsz" 72, "SOFT" 50;
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(244, 241, 234, 0.88) 0%,
+    rgba(244, 241, 234, 0.58) 38%,
+    rgba(244, 241, 234, 0.14) 68%,
+    rgba(23, 58, 54, 0.22) 100%
+  );
+}
+
+.bento-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(23, 58, 54, 0.08) 0%,
+    rgba(23, 58, 54, 0.25) 48%,
+    rgba(23, 58, 54, 0.84) 100%
+  );
+}
+
+.modal-backdrop {
+  background-color: rgba(23, 58, 54, 0.56);
+  backdrop-filter: blur(6px);
+}
+
+.wordmark-footer {
+  font-size: clamp(4.25rem, 18vw, 15.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+}

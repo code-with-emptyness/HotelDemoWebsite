@@ -231,7 +231,7 @@ HERO_DATA: Dict[str, str] = {
     "headline_prefix": "Where Fatehpur stays",
     "headline_italic": "in quiet",
     "headline_suffix": "luxury.",
-    "image": "https://media.istockphoto.com/id/2263077163/photo/luxury-villa-with-private-infinity-pool-at-sunset.jpg?s=612x612&w=0&k=20&c=adhUDfnZnDBy4scx2Wgxe_ZeRqkDEaelFNVuxUGtI7U=",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSM8i8yFmlDx00pKlBAoLgzYTCNy-RrrAbYFByWhy_v29piVMtmT-JIn40&s=10",
     "image_alt": f"{HOTEL.name} courtyard and facade in {HOTEL.full_location}",
 }
 
